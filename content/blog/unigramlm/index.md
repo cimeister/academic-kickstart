@@ -321,7 +321,7 @@ $$
 &= \sum_{i=1}^K\sum_{\mathbf{v}\in \mathcal{T}_{\mathcal{V}}(\mathbf{s}_i)}P(\mathbf{V}=\mathbf{v}\mid \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)})
 \log P(\mathbf{S}=\mathbf{s}_i, \mathbf{V}=\mathbf{v};\boldsymbol{\phi})\nonumber\\ 
 & \qquad\qquad\qquad\qquad-\sum_{i=1}^K\sum_{\mathbf{v}\in \mathcal{T}_{\mathcal{V}}(\mathbf{s}_i)}P(\mathbf{V}=\mathbf{v}\mid \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)})\log P(\mathbf{V}=\mathbf{v}\mid \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)})\\
-&= \underbrace{\sum_{i=1}^K\underset{\mathbf{v}\sim \mathbf{V}\,\mid\, \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}}{\mathop{\mathrm{\mathbb{E}}}}\big[\log P(\mathbf{S}=\mathbf{s}_i, \mathbf{V}=\mathbf{v};\boldsymbol{\phi})\big]}_{\mathcal{Q}(\boldsymbol{\phi};\boldsymbol{\phi}^{(n)})} + \sum_{i=1}^K\underbrace{\underset{\mathbf{v}\sim \mathbf{V}\,\mid\, \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}}{\mathop{\mathrm{\mathbb{E}}}}\big[\log P(\mathbf{V}=\mathbf{v}\mid \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)})\big]}_{\mathrm{H}\big(\mathbf{V}\,\mid \,\mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}\big)}\\ 
+&= \underbrace{\sum_{i=1}^K\underset{\mathbf{v}\sim \mathbf{V}\,\mid\, \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}}{\mathop{\mathrm{\mathbb{E}}}}\big[\log P(\mathbf{S}=\mathbf{s}_i, \mathbf{V}=\mathbf{v};\boldsymbol{\phi})\big]}_{\mathcal{Q}(\boldsymbol{\phi};\boldsymbol{\phi}^{(n)})} + \sum_{i=1}^K\underbrace{\underset{\mathbf{v}\sim \mathbf{V}\,\mid\, \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}}{\mathop{\mathrm{\mathbb{E}}}}\big[-\log P(\mathbf{V}=\mathbf{v}\mid \mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)})\big]}_{\mathrm{H}\big(\mathbf{V}\,\mid \,\mathbf{S}=\mathbf{s}_i;\boldsymbol{\phi}^{(n)}\big)}\\ 
 &\geq \mathcal{Q}(\boldsymbol{\phi};\boldsymbol{\phi}^{(n)})
 \end{aligned}
 \tag{9}
@@ -677,7 +677,7 @@ Tokenization shouldn't be just a monolithic preprocessing step you fix once and 
 
 ### Acknowledgements 
 
-As with pretty much any technical work I've written, Tiago Pimentel provided critical commentary and recommendations for this blogpost. Sander Land helped with the explanations of the SentencePiece implentation of UnigramLM. François Yvon gave helpful pointers to foundational prior work. And the reviewers of this blogpost provided great constructive feedback that really improved it.
+As with pretty much any technical work I've written, Tiago Pimentel provided critical commentary and recommendations for this blogpost. My appreciation goes out to: Sander Land, whi helped with the explanations of the SentencePiece implentation of UnigramLM. François Yvon, who gave helpful pointers to foundational prior work. The reviewers of this blogpost, who all provided great constructive feedback that really improved it. Valentin Hofmann, for reading the derivation closely and reporting a sign error.
 
 [^1]: Some tokenizers instead operate directly on raw bytes.
 
