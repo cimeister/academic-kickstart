@@ -9,6 +9,10 @@
         
         {{/* Title & Date */}}
         <h1 class="text-4xl font-bold mb-4">{{ .Title }}</h1>
+        {{/* Author list: shown only for posts that set `authors` in front matter */}}
+        {{ with .Params.authors }}
+        <div class="text-lg mb-2">{{ delimit . ", " }}</div>
+        {{ end }}
         <div class="text-gray-500 mb-8">
           {{ if .Date }}{{ .Date | time.Format ":date_long" }}{{ end }}
         </div>
@@ -20,13 +24,17 @@
 
     {{/* COLUMN 2: THE SIDEBAR (Takes up 1/4 of space, hidden on mobile) */}}
     <div class="hidden lg:block lg:col-span-1">
-      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700">
-        <h2 class="text-lg font-bold mb-4 uppercase tracking-wider text-gray-600 dark:text-gray-400">
-          On this page
-        </h2>
-        {{/* This generates the automated Table of Contents */}}
-        <nav id="TableOfContents">
-          {{ .TableOfContents }}
+      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700 hb-scrollbar overflow-y-auto max-h-[calc(100vh-8rem)]">
+        {{/* TOC markup ported from the HugoBlox theme (components/toc.html) */}}
+        <nav aria-label="table of contents" class="text-sm [hyphens:auto]">
+          {{- with .Fragments.Headings -}}
+          <p class="mb-4 font-semibold tracking-tight">On this page</p>
+          {{- range . -}}
+          <ul>
+            {{- with .Headings -}}{{ template "site-toc-headings" (dict "headings" . "level" 0) }}{{- end -}}
+          </ul>
+          {{- end -}}
+          {{- end -}}
         </nav>
       </div>
     </div>
@@ -35,3 +43,26 @@
 
 </div>
 {{ end }}
+
+{{/* Recursive TOC list: bold top level, indented sub-levels (max depth 4), grey links that darken on hover */}}
+{{- define "site-toc-headings" -}}
+  {{- $headings := .headings -}}
+  {{- $level := .level -}}
+  {{- if ge $level 4 -}}
+    {{ return }}
+  {{- end -}}
+  {{- $padding := (mul $level 4) -}}
+  {{- $class := cond (eq $level 0) "font-semibold" (printf "pl-%d" $padding) -}}
+  {{- range $headings }}
+    {{- if .Title }}
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="{{ $class }} inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#{{ anchorize .ID }}">
+          {{- .Title | plainify | htmlUnescape -}}
+        </a>
+      </li>
+    {{- end -}}
+    {{- with .Headings -}}
+      {{ template "site-toc-headings" (dict "headings" . "level" (add $level 1)) }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

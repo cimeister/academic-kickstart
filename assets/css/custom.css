@@ -13,3 +13,8 @@
   * {
       border-radius: 0 !important;
   }
+
+/* 3. Remove the curly quote marks the typography plugin adds around blockquotes */
+.prose blockquote { quotes: none !important; }
+.prose blockquote p::before,
+.prose blockquote p::after { content: none !important; }

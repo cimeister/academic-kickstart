@@ -5,10 +5,14 @@ summary: 'Much of the methodological literature on scaling laws focuses on how t
 
 publishDate: '2026-12-21T00:00:00Z'
 
-authors: []
+authors:
+- Clara Meister
+- Ayush Tarun
+- Sean McLeish
 tags: []
 
 featured: false
+reading_time: false
 content:
   css_class: "blog-post"
   toc: true
@@ -23,6 +27,8 @@ toc: true
 .scaling-post blockquote { font-style: normal !important; font-weight: inherit !important; quotes: none !important; }
 .scaling-post blockquote p, .scaling-post blockquote li { font-style: normal !important; }
 .scaling-post blockquote p::before, .scaling-post blockquote p::after { content: none !important; }
+/* Side margins for this post only (the site layout's outer wrapper is 95vw). */
+div[class*="max-w-[95vw]"]:has(.scaling-post) { max-width: 82vw !important; }
 </style>
 
 <div class="scaling-post">
@@ -580,13 +586,17 @@ Prior work has thus identified numerous factors that affect scaling-law estimate
 
 In this post, we draw on established concepts from statistical modeling to distinguish the different properties of a scaling-law analysis for which we need evidence. Across four common uses of scaling laws, we empirically demonstrate why seemingly reassuring assessments can be insufficient to support the intended conclusion. We bring together these statistical concepts and empirical findings to discuss which assessments researchers should consider, how to interpret their results, and, importantly, what those results do not establish.
 
-### Concluding remarks
+## Concluding remarks
 
 Scaling laws have become an important means of acquiring scientific knowledge about language models. They allow us to study relationships that we could not readily study through direct experimentation and to make decisions about experiments that would otherwise be prohibitively expensive to conduct.
 
 One of the benefits of using relatively simple statistical <span style="color: green;">models</span> is that we have a considerable body of knowledge about how to assess their reliability. We should be taking advantage of it. As we have seen throughout this post, the evidence that a formula describes our observations well can be quite different from the evidence we need to justify the conclusions we draw from it.
 
 The question, then, is not whether we should trust scaling laws in general, but what evidence we have for the particular conclusions we intend to draw from them. 
+
+## Acknowledgments
+We thank Craig Schmidt and Michael Krumdick for feedback and recommendations that improved the post. This project is funded by the European Union (ERC, RESPECT-LM, 101222478). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.
+
 
 ## Appendix
 
